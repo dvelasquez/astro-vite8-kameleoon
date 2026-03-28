@@ -1,0 +1,14 @@
+{
+  "name": "@example/kameleoon",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    "./server": "./src/server.ts"
+  },
+  "dependencies": {
+    "@kameleoon/nodejs-event-source": "1.1.0",
+    "@kameleoon/nodejs-requester": "1.2.0",
+    "@kameleoon/nodejs-sdk": "5.20.0",
+    "@kameleoon/nodejs-visitor-code-manager": "1.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+
+overrides:
+  vite: "8.0.3"
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

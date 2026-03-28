@@ -1,0 +1,45 @@
+---
+import { getKameleoonClient, KameleoonClient } from '@example/kameleoon/server';
+
+const FEATURE_FLAG_KEY = 'my_feature_flag';
+
+let visitorCode = '';
+let isFeatureActive = false;
+let error = '';
+
+try {
+  const client = await getKameleoonClient();
+
+  visitorCode = client.getVisitorCode({
+    request: Astro.request,
+    response: Astro.response,
+  });
+
+  isFeatureActive = client.isFeatureFlagActive(visitorCode, FEATURE_FLAG_KEY);
+} catch (e) {
+  error = e instanceof Error ? e.message : String(e);
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Kameleoon + Astro</title>
+  </head>
+  <body>
+    <h1>Kameleoon SDK — Server Side</h1>
+
+    {error ? (
+      <p><strong>Error:</strong> {error}</p>
+    ) : (
+      <dl>
+        <dt>Visitor Code</dt>
+        <dd><code>{visitorCode}</code></dd>
+        <dt>Feature Flag <code>{FEATURE_FLAG_KEY}</code></dt>
+        <dd>{isFeatureActive ? '✅ Active' : '❌ Inactive'}</dd>
+      </dl>
+    )}
+  </body>
+</html>
